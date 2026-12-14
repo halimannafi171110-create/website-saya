@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f5">
+  <title>Untuk Kamu — Kata-kata dari hati</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #3d3038;
+      --muted: #81747b;
+      --pink: #e87991;
+      --pink-dark: #c95170;
+      --cream: #fff8f5;
+      --line: #f0e2e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 12%, #ffe1e7 0, transparent 32rem),
+        radial-gradient(ellipse at 92% 78%, #fcebd8 0, transparent 30rem),
+        var(--cream);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: min(940px, calc(100% - 36px)); margin: 0 auto; }
+
+    header { display: flex; align-items: center; gap: 10px; padding: 26px 0; }
+    .logo { font-size: 25px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; }
+    .brand span { color: var(--pink-dark); }
+
+    main { padding: 36px 0 70px; }
+    .intro { max-width: 650px; margin: 0 auto 30px; text-align: center; }
+    .eyebrow {
+      display: inline-block; padding: 7px 12px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--pink-dark); background: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    }
+    h1 { margin: 17px 0 12px; font-size: clamp(36px, 7vw, 58px); line-height: 1.08; letter-spacing: -.06em; }
+    h1 span { color: var(--pink-dark); }
+    .intro p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    .panel {
+      padding: clamp(22px, 4vw, 32px); border: 1px solid var(--line);
+      border-radius: 24px; background: rgba(255, 255, 255, .86);
+      box-shadow: 0 16px 45px rgba(117, 70, 83, .08);
+    }
+    .panel h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.03em; }
+    .panel .help { margin: 0 0 23px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .field { margin-bottom: 17px; }
+    label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid #e8dadd;
+      border-radius: 12px; outline: none; color: var(--ink); background: #fff;
+    }
+    input:focus, textarea:focus { border-color: var(--pink); box-shadow: 0 0 0 3px #e8799122; }
+    textarea { min-height: 210px; resize: vertical; line-height: 1.65; }
+    .optional { color: var(--muted); font-weight: 400; }
+    .actions { display: grid; gap: 10px; margin-top: 21px; }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 16px; border: 0; border-radius: 13px; font-weight: 750;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .primary { color: #fff; background: var(--pink-dark); }
+    .primary:hover { background: #b94362; }
+    .secondary { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+    .secondary:hover { background: #fff4f5; }
+    .note { margin: 13px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    .preview {
+      display: flex; min-height: 100%; flex-direction: column; justify-content: center;
+      padding: clamp(25px, 5vw, 42px); border-radius: 24px; color: white;
+      background: linear-gradient(145deg, #dd7189, #be5875 62%, #a34a73);
+      box-shadow: 0 18px 45px #a34a7324;
+    }
+    .preview .small { color: #ffe4e9; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+    .preview h2 { margin: 12px 0 4px; font-size: 29px; letter-spacing: -.04em; }
+    .preview .to { color: #ffe4e9; font-size: 14px; }
+    .quote-mark { margin: 23px 0 4px; color: #ffd3dc; font: 64px/ .7 Georgia, serif; }
+    .preview blockquote { margin: 13px 0 24px; font-family: Georgia, serif; font-size: clamp(20px, 2.5vw, 25px); line-height: 1.55; }
+    .from { margin-top: auto; color: #ffe4e9; font-size: 14px; }
+    .from strong { display: block; margin-top: 4px; color: white; font-size: 16px; }
+    .received { grid-column: 1 / -1; max-width: 650px; min-height: 320px; margin: auto; width: 100%; }
+    [hidden] { display: none !important; }
+    .status { min-height: 20px; margin: 3px 0 0; color: #27744b; font-size: 13px; text-align: center; }
+
+    footer { padding: 0 0 28px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 700px) {
+      main { padding-top: 17px; }
+      .layout { grid-template-columns: 1fr; }
+      .received { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <span class="logo" aria-hidden="true">💌</span>
+      <div class="brand">Untuk <span>Kamu</span></div>
+    </header>
+
+    <main>
+      <section class="intro" id="intro">
+        <span class="eyebrow">Sedikit kata, banyak rasa</span>
+        <h1>Kirim semangat,<br><span>buat orang tersayang.</span></h1>
+        <p>Tulis nama pasanganmu dan pesan manis. Buat tautan personal untuk dibagikan lewat chat.</p>
+      </section>
+
+      <section class="layout" id="composer" aria-label="Buat pesan untuk pasangan">
+        <form class="panel" id="messageForm">
+          <h2>Buat pesanmu</h2>
+          <p class="help">Isi beberapa detail, lalu bagikan tautan khusus untuknya.</p>
+
+          <div class="field">
+            <label for="partnerName">Nama pasangan</label>
+            <input id="partnerName" name="partnerName" type="text" maxlength="60" placeholder="Contoh: Aisyah" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="senderName">Namamu <span class="optional">(opsional)</span></label>
+            <input id="senderName" name="senderName" type="text" maxlength="60" placeholder="Contoh: seseorang yang menyayangimu" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="message">Kata-kata untuknya <span class="optional">(boleh diedit)</span></label>
+            <textarea id="message" name="message" maxlength="1500">Aku tahu akhir-akhir ini mungkin tidak selalu mudah. Ada hari ketika semuanya terasa berat, rencana tidak berjalan seperti yang kamu harapkan, atau kamu merasa belum cukup baik. Tapi aku ingin kamu ingat: kamu tidak harus menyelesaikan semuanya sekaligus. Cukup jalani satu langkah kecil hari ini, lalu satu langkah lagi besok. Itu pun sudah sebuah kemajuan.
+
+Aku bangga melihat kamu terus mencoba, bahkan saat tidak ada yang melihat betapa kerasnya usahamu. Jangan terlalu keras pada dirimu sendiri, ya. Istirahat bukan berarti menyerah, dan meminta bantuan bukan berarti kamu lemah. Kamu berhak mengambil jeda, bernapas, dan mulai lagi dengan tenang.
+
+Apa pun hasilnya nanti, nilai dirimu tidak ditentukan oleh satu kegagalan atau satu hari yang buruk. Kamu punya banyak hal baik dalam dirimu, dan aku percaya kamu bisa melewati masa ini dengan caramu sendiri. Aku akan selalu ada untuk mendengarkan, menyemangati, dan menemanimu. Semangat, sayang. Kamu tidak sendirian, dan aku sayang kamu. 💗</textarea>
+          </div>
+
+          <div class="actions">
+            <button class="button primary" type="submit">🔗 Buat tautan untuk dibagikan</button>
+            <button class="button secondary" id="shareButton" type="button" hidden>💌 Bagikan pesan</button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <p class="note">Agar pasanganmu bisa membuka tautan dari perangkatnya, unggah halaman ini ke hosting web terlebih dahulu.</p>
+        </form>
+
+        <article class="preview" id="preview" aria-live="polite">
+          <span class="small" id="previewLabel">PESAN KECIL UNTUKMU</span>
+          <h2 id="previewName">Seseorang yang istimewa</h2>
+          <div class="to" id="previewTo">Semoga harimu terasa lebih baik ✨</div>
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote id="previewMessage">Jangan lupa, kamu sudah berusaha sejauh ini. Aku bangga padamu dan akan selalu mendukungmu. Semangat, ya! 💗</blockquote>
+          <div class="from">Dengan penuh sayang,<strong id="previewFrom">Seseorang yang menyayangimu</strong></div>
+        </article>
+      </section>
+
+      <section class="preview received" id="received" aria-live="polite" hidden>
+        <span class="small">ADA PESAN KHUSUS UNTUKMU</span>
+        <h2 id="receivedName"></h2>
+        <div class="to">Seseorang ingin mengingatkanmu...</div>
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote id="receivedMessage"></blockquote>
+        <div class="from">Dengan penuh sayang,<strong id="receivedFrom"></strong></div>
+      </section>
+    </main>
+
+    <footer>Dibuat dengan 💗 untuk mengirim semangat dan senyum.</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("messageForm");
+    const partnerInput = document.getElementById("partnerName");
+    const senderInput = document.getElementById("senderName");
+    const messageInput = document.getElementById("message");
+    const shareButton = document.getElementById("shareButton");
+    const status = document.getElementById("status");
+    let shareUrl = "";
+
+    function updatePreview() {
+      document.getElementById("previewName").textContent = partnerInput.value.trim() || "Seseorang yang istimewa";
+      document.getElementById("previewTo").textContent = partnerInput.value.trim()
+        ? "Ada pesan kecil yang ingin kusampaikan untukmu ✨"
+        : "Semoga harimu terasa lebih baik ✨";
+      document.getElementById("previewMessage").textContent = messageInput.value.trim() || "Tulis kata-kata dari hatimu di sini.";
+      document.getElementById("previewFrom").textContent = senderInput.value.trim() || "Seseorang yang menyayangimu";
+    }
+
+    [partnerInput, senderInput, messageInput].forEach((input) => input.addEventListener("input", updatePreview));
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const url = new URL(window.location.href);
+      url.search = new URLSearchParams({
+        untuk: partnerInput.value.trim(),
+        dari: senderInput.value.trim() || "Seseorang yang menyayangimu",
+        pesan: messageInput.value.trim() || "Aku tahu akhir-akhir ini mungkin tidak selalu mudah. Jalani satu langkah kecil hari ini, lalu satu langkah lagi besok. Aku bangga padamu, percaya padamu, dan akan selalu ada untuk mendukungmu. Kamu tidak sendirian, dan aku sayang kamu. 💗"
+      }).toString();
+      shareUrl = url.toString();
+      shareButton.hidden = false;
+      status.textContent = "Tautan siap dibagikan. Pilih tombol di bawah untuk mengirim atau menyalinnya.";
+    });
+
+    shareButton.addEventListener("click", async () => {
+      if (!shareUrl) return;
+      const shareData = {
+        title: "Ada pesan khusus untukmu 💌",
+        text: "Aku punya pesan kecil untukmu. Buka tautan ini, ya!",
+        url: shareUrl
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          status.textContent = "Pesan siap dibagikan 💗";
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(shareUrl);
+          status.textContent = "Tautan berhasil disalin. Tempelkan ke chat untuk mengirimnya 💗";
+        } else {
+          window.prompt("Salin tautan ini untuk dibagikan:", shareUrl);
+          status.textContent = "Salin tautan dari kotak yang muncul, lalu kirim lewat chat.";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          status.textContent = "Tautan belum berhasil dibagikan. Coba salin tautan yang dibuat dari bilah alamat.";
+        }
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const recipient = params.get("untuk");
+    if (recipient) {
+      document.getElementById("intro").hidden = true;
+      document.getElementById("composer").hidden = true;
+      document.getElementById("received").hidden = false;
+      document.getElementById("receivedName").textContent = recipient;
+      document.getElementById("receivedFrom").textContent = params.get("dari") || "Seseorang yang menyayangimu";
+      document.getElementById("receivedMessage").textContent = params.get("pesan") || "Aku tahu akhir-akhir ini mungkin tidak selalu mudah. Jalani satu langkah kecil hari ini, lalu satu langkah lagi besok. Aku bangga padamu, percaya padamu, dan akan selalu ada untuk mendukungmu. Kamu tidak sendirian, dan aku sayang kamu. 💗";
+      document.title = "Pesan khusus untuk " + recipient + " — Untuk Kamu";
+    } else {
+      updatePreview();
+    }
+  </script>
+</body>
+</html>
